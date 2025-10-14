@@ -1,0 +1,118 @@
+/* clock-styles.css
+   Novo estilo elegante para o relógio digital com glassmorphism e paleta suave */
+
+   @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+   :root {
+     --bg-gradient-start: #1e3c72;
+     --bg-gradient-end:   #2a5298;
+     --glass-bg:         rgba(255, 255, 255, 0.15);
+     --glass-border:     rgba(255, 255, 255, 0.3);
+     --digit-color:      #ffffff;
+     --label-color:      #e0e0e0;
+     --shadow-color:     rgba(0, 0, 0, 0.4);
+   }
+   
+   * {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+   }
+   
+   body {
+     height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+     font-family: 'Open Sans', sans-serif;
+   }
+
+   .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .parar {
+    margin-top: 1rem;
+  }
+  
+  .parar button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: #38bdf8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .parar button:hover {
+    background: #0ea5e9;
+  }
+  
+   
+   .relogio {
+     display: flex;
+     gap: 1.5rem;
+     padding: 2rem;
+     background: var(--glass-bg);
+     border: 1px solid var(--glass-border);
+     border-radius: 1.5rem;
+     backdrop-filter: blur(12px);
+     box-shadow: 0 8px 24px var(--shadow-color);
+   }
+   
+   .relogio div.clock {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     padding: 1rem 1.5rem;
+     background: var(--glass-bg);
+     border: 1px solid var(--glass-border);
+     border-radius: 1rem;
+     backdrop-filter: blur(8px);
+     box-shadow: 0 4px 16px var(--shadow-color);
+     min-width: 100px;
+   }
+
+   .relogio div.Parar {
+    
+    
+   }
+   
+   .relogio span {
+     display: block;
+     font-family: 'Space Mono', monospace;
+     color: var(--digit-color);
+     letter-spacing: 0.1em;
+   }
+   
+   .relogio span#Horas,
+   .relogio span#Minutos,
+   .relogio span#Segundos{
+     font-size: 3.5rem;
+     font-weight: 700;
+   }
+   
+
+   
+   @media (max-width: 600px) {
+     .relogio {
+       flex-direction: column;
+       gap: 1rem;
+       padding: 1.5rem;
+     }
+   
+     .relogio div {
+       min-width: auto;
+       width: 100%;
+       padding: 1rem;
+     }
+   }
+   
